@@ -1,0 +1,140 @@
+<section
+  class="min-h-[calc(100vh-64px)] bg-slate-50 flex items-center justify-center px-6 py-12"
+>
+
+  <div
+    class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg"
+  >
+
+    <!-- HEADER -->
+
+    <div class="text-center">
+
+      <h1
+        class="text-3xl font-bold text-slate-900"
+      >
+        Welcome Back
+      </h1>
+
+      <p
+        class="mt-2 text-slate-500"
+      >
+        Login to continue shopping.
+      </p>
+
+    </div>
+
+
+    <!-- ERROR -->
+
+    @if (errorMessage) {
+
+      <div
+        class="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-center text-sm text-red-700"
+      >
+
+        {{ errorMessage }}
+
+      </div>
+
+    }
+
+
+    <!-- LOGIN FORM -->
+
+    <form
+      #loginForm="ngForm"
+      (ngSubmit)="login(loginForm)"
+      class="mt-8 space-y-5"
+    >
+
+      <!-- USERNAME -->
+
+      <div>
+
+        <label
+          class="mb-2 block text-sm font-semibold text-slate-700"
+        >
+          Username
+        </label>
+
+        <input
+          type="text"
+          name="userName"
+          [(ngModel)]="userName"
+          required
+          placeholder="Enter your username"
+          class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+        />
+
+      </div>
+
+
+      <!-- PASSWORD -->
+
+      <div>
+
+        <label
+          class="mb-2 block text-sm font-semibold text-slate-700"
+        >
+          Password
+        </label>
+
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          placeholder="Enter your password"
+          class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+        />
+
+      </div>
+
+
+      <!-- LOGIN BUTTON -->
+
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid || loading"
+        class="w-full rounded-xl bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+
+        @if (loading) {
+
+          Logging in...
+
+        } @else {
+
+          Login
+
+        }
+
+      </button>
+
+    </form>
+
+
+    <!-- REGISTER -->
+
+    <div
+      class="mt-6 text-center text-sm text-slate-500"
+    >
+
+      Don't have an account?
+
+      <button
+        type="button"
+        (click)="goToRegister()"
+        class="font-semibold text-blue-600 hover:text-blue-700"
+      >
+
+        Create Account
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>

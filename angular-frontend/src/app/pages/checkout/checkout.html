@@ -1,0 +1,166 @@
+<section class="min-h-screen bg-slate-50">
+
+  <div class="mx-auto max-w-4xl px-6 py-10">
+
+    <!-- HEADER -->
+
+    <h1 class="text-3xl font-bold text-slate-900">
+      Checkout
+    </h1>
+
+    <p class="mt-2 text-slate-500">
+      Review your order before placing it.
+    </p>
+
+
+    <!-- CHECKOUT CARD -->
+
+    <div
+      class="mt-8 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm"
+    >
+
+      <h2 class="text-xl font-bold text-slate-900">
+        Order Confirmation
+      </h2>
+
+      <p class="mt-3 text-slate-500">
+        Here is what you are checking out today.
+      </p>
+
+
+      <!-- ERROR -->
+
+      @if (errorMessage) {
+
+        <div
+          class="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600"
+        >
+          {{ errorMessage }}
+        </div>
+
+      }
+
+
+      <!-- SUCCESS -->
+
+      @if (successMessage) {
+
+        <div
+          class="mt-6 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-600"
+        >
+          {{ successMessage }}
+        </div>
+
+      }
+
+
+      <!-- CHECKOUT ITEMS -->
+
+      @if (loading) {
+
+        <div class="mt-6 flex justify-center rounded-xl bg-slate-50 py-10">
+          <div class="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600"></div>
+        </div>
+
+      } @else if (checkoutItems.length > 0) {
+
+        <div class="mt-6 space-y-3">
+
+          @for (item of checkoutItems; track item.cartItem.id) {
+
+            <div class="flex items-center gap-4 rounded-xl bg-slate-50 p-4">
+
+              <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white">
+                @if (getProductImage(item.product)) {
+                  <img
+                    [src]="getProductImage(item.product)"
+                    [alt]="item.product?.name || 'Product'"
+                    class="h-full w-full object-cover"
+                  />
+                } @else {
+                  <span class="text-2xl">🛍️</span>
+                }
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <h3 class="truncate font-semibold text-slate-900">
+                  {{ item.product?.name || 'Product' }}
+                </h3>
+                <p class="mt-1 text-sm text-slate-500">
+                  Quantity: {{ item.cartItem.quantity }}
+                </p>
+              </div>
+
+              <div class="text-right">
+                <p class="font-semibold text-slate-900">
+                  ₹{{ item.cartItem.price * item.cartItem.quantity }}
+                </p>
+                <p class="text-sm text-slate-500">
+                  ₹{{ item.cartItem.price }} each
+                </p>
+              </div>
+
+            </div>
+
+          }
+
+          <div class="flex items-center justify-between border-t border-slate-200 pt-5">
+            <span class="text-lg font-semibold text-slate-900">Total</span>
+            <span class="text-2xl font-bold text-blue-600">₹{{ total }}</span>
+          </div>
+
+        </div>
+
+      } @else {
+
+        <div class="mt-6 rounded-xl bg-slate-50 p-5 text-slate-600">
+          No products are available for checkout.
+        </div>
+
+      }
+
+
+      <!-- BUTTONS -->
+
+      <div class="mt-8 flex flex-wrap gap-4">
+
+        <!-- BACK -->
+
+        <button
+          type="button"
+          (click)="backToCart()"
+          [disabled]="loading"
+          class="rounded-xl border border-slate-300 px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Back to Cart
+        </button>
+
+
+        <!-- PLACE ORDER -->
+
+        <button
+          type="button"
+          (click)="placeOrder()"
+          [disabled]="loading || !cartId"
+          class="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
+        >
+
+          @if (loading) {
+
+            Placing Order...
+
+          } @else {
+
+            Place Order
+
+          }
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

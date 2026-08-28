@@ -1,0 +1,77 @@
+<nav class="border-b border-slate-200 bg-white shadow-sm">
+
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
+    <!-- LOGO -->
+
+    <button type="button" (click)="goHome()" class="text-2xl font-extrabold text-blue-600">
+      ShopEase
+    </button>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="flex items-center gap-8">
+
+      <button type="button" (click)="goHome()" class="font-medium text-slate-700 hover:text-blue-600">
+        Home
+      </button>
+
+
+      <button type="button" (click)="goProducts()" class="font-medium text-slate-700 hover:text-blue-600">
+        Products
+      </button>
+
+
+      <button type="button" (click)="goOrders()" class="font-medium text-slate-700 hover:text-blue-600">
+        Orders
+      </button>
+
+
+      <!-- CART -->
+
+      <button type="button" (click)="goCart()" class="font-medium text-slate-700 hover:text-blue-600">
+        🛒 Cart
+      </button>
+
+
+      <!-- ============================== -->
+      <!-- NOT LOGGED IN -->
+      <!-- ============================== -->
+
+      @if (!auth.isLoggedIn()) {
+
+      <button type="button" (click)="goLogin()"
+        class="rounded-xl border border-blue-600 px-5 py-2 font-semibold text-blue-600 hover:bg-blue-50">
+        Login
+      </button>
+
+      <button type="button" (click)="goRegister()"
+        class="rounded-xl bg-blue-600 px-5 py-2 font-semibold text-white hover:bg-blue-700">
+        Register
+      </button>
+
+      }
+
+
+      <!-- ============================== -->
+      <!-- LOGGED IN -->
+      <!-- ============================== -->
+
+      @if (auth.isLoggedIn()) {
+
+      <span class="font-semibold text-green-600">
+        ✓ Logged In
+      </span>
+
+      <button type="button" (click)="logout()"
+        class="rounded-xl border border-red-300 px-5 py-2 font-semibold text-red-600 hover:bg-red-50">
+        Logout
+      </button>
+
+      }
+    </div>
+
+  </div>
+
+</nav>

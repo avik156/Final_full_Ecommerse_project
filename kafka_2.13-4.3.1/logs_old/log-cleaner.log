@@ -1,0 +1,8 @@
+[2026-08-23 10:45:47,322] INFO Starting the log cleaner (org.apache.kafka.storage.internals.log.LogCleaner)
+[2026-08-23 10:45:47,372] INFO [kafka-log-cleaner-thread-0]: Starting (org.apache.kafka.storage.internals.log.LogCleaner$CleanerThread)
+[2026-08-23 10:49:27,773] INFO Starting the log cleaner (org.apache.kafka.storage.internals.log.LogCleaner)
+[2026-08-23 10:49:27,832] INFO [kafka-log-cleaner-thread-0]: Starting (org.apache.kafka.storage.internals.log.LogCleaner$CleanerThread)
+[2026-08-23 10:53:20,042] INFO Starting the log cleaner (org.apache.kafka.storage.internals.log.LogCleaner)
+[2026-08-23 10:53:20,092] INFO [kafka-log-cleaner-thread-0]: Starting (org.apache.kafka.storage.internals.log.LogCleaner$CleanerThread)
+[2026-08-23 10:56:11,132] INFO Starting the log cleaner (org.apache.kafka.storage.internals.log.LogCleaner)
+[2026-08-23 10:56:11,175] INFO [kafka-log-cleaner-thread-0]: Starting (org.apache.kafka.storage.internals.log.LogCleaner$CleanerThread)

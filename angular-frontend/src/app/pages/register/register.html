@@ -1,0 +1,229 @@
+<section class="min-h-[calc(100vh-64px)] bg-slate-50 px-6 py-12">
+
+  <div class="mx-auto max-w-md">
+
+    <!-- CARD -->
+
+    <div
+      class="rounded-3xl border border-slate-200 bg-white p-8 shadow-xl"
+    >
+
+      <!-- HEADER -->
+
+      <div class="text-center">
+
+        <h1
+          class="text-3xl font-extrabold text-slate-900"
+        >
+          Create Account
+        </h1>
+
+        <p class="mt-2 text-slate-500">
+          Join ShopEase and start shopping.
+        </p>
+
+      </div>
+
+
+      <!-- ERROR -->
+
+      @if (errorMessage) {
+
+        <div
+          class="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600"
+        >
+          {{ errorMessage }}
+        </div>
+
+      }
+
+
+      <!-- SUCCESS -->
+
+      @if (successMessage) {
+
+        <div
+          class="mt-6 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-600"
+        >
+          {{ successMessage }}
+        </div>
+
+      }
+
+
+      <!-- FORM -->
+
+      <form
+        #registerForm="ngForm"
+        (ngSubmit)="register(registerForm)"
+        class="mt-8 space-y-5"
+      >
+
+        <!-- NAME -->
+
+        <div>
+
+          <label
+            for="name"
+            class="block text-sm font-semibold text-slate-700"
+          >
+            Name
+          </label>
+
+          <input
+            id="name"
+            name="name"
+            type="text"
+            [(ngModel)]="name"
+            required
+            minlength="2"
+            placeholder="Enter your full name"
+            class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+          />
+
+        </div>
+
+
+        <!-- USERNAME -->
+
+        <div>
+
+          <label
+            for="userName"
+            class="block text-sm font-semibold text-slate-700"
+          >
+            Username
+          </label>
+
+          <input
+            id="userName"
+            name="userName"
+            type="text"
+            [(ngModel)]="userName"
+            required
+            minlength="3"
+            placeholder="Enter your username"
+            class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+          />
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div>
+
+          <label
+            for="email"
+            class="block text-sm font-semibold text-slate-700"
+          >
+            Email
+          </label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            [(ngModel)]="email"
+            required
+            email
+            placeholder="Enter your email"
+            class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+          />
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div>
+
+          <label
+            for="password"
+            class="block text-sm font-semibold text-slate-700"
+          >
+            Password
+          </label>
+
+          <input
+            id="password"
+            name="password"
+            type="password"
+            [(ngModel)]="password"
+            required
+            minlength="6"
+            placeholder="Enter your password"
+            class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+          />
+
+        </div>
+
+
+        <!-- CONFIRM PASSWORD -->
+
+        <div>
+
+          <label
+            for="confirmPassword"
+            class="block text-sm font-semibold text-slate-700"
+          >
+            Confirm Password
+          </label>
+
+          <input
+            id="confirmPassword"
+            name="confirmPassword"
+            type="password"
+            [(ngModel)]="confirmPassword"
+            required
+            placeholder="Confirm your password"
+            class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+          />
+
+        </div>
+
+
+        <!-- REGISTER BUTTON -->
+
+        <button
+          type="submit"
+          [disabled]="loading || registerForm.invalid"
+          class="w-full rounded-xl bg-blue-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
+        >
+
+          @if (loading) {
+
+            Creating Account...
+
+          } @else {
+
+            Create Account
+
+          }
+
+        </button>
+
+      </form>
+
+
+      <!-- LOGIN -->
+
+      <div class="mt-6 text-center text-sm text-slate-500">
+
+        Already have an account?
+
+        <button
+          type="button"
+          (click)="goToLogin()"
+          class="ml-1 font-semibold text-blue-600 hover:text-blue-700"
+        >
+          Login
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

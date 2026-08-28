@@ -1,0 +1,229 @@
+<section class="min-h-screen bg-slate-50">
+
+  <div class="mx-auto max-w-7xl px-6 py-10">
+
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-slate-900">
+        Products
+      </h1>
+
+      <p class="mt-2 text-slate-500">
+        Discover our latest products.
+      </p>
+    </div>
+
+
+    <!-- Search -->
+    <div class="mb-10 flex gap-3">
+
+      <input
+        [(ngModel)]="searchKeyword"
+        (keyup.enter)="search()"
+        type="text"
+        placeholder="Search products..."
+        class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+      />
+
+      <button
+        (click)="search()"
+        class="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+      >
+        Search
+      </button>
+
+    </div>
+
+
+    <!-- Loading -->
+    @if (loading) {
+
+      <div class="flex justify-center py-20">
+
+        <div
+          class="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600"
+        ></div>
+
+      </div>
+
+    }
+
+
+    <!-- Error -->
+    @if (!loading && errorMessage) {
+
+      <div
+        class="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-red-700"
+      >
+
+        <p class="font-semibold">
+          {{ errorMessage }}
+        </p>
+
+        <p class="mt-2 text-sm">
+          Check the browser console for details.
+        </p>
+
+      </div>
+
+    }
+
+
+    <!-- Products -->
+    @if (!loading && !errorMessage) {
+
+      @if (products.length > 0) {
+
+        <div
+          class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        >
+
+          @for (product of products; track product.id) {
+
+            <!-- PRODUCT CARD -->
+            <article
+              (click)="viewProduct(product)"
+              class="group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
+
+              <!-- Product Image -->
+              <div
+                class="relative flex h-64 items-center justify-center overflow-hidden bg-slate-100"
+              >
+
+                @if (
+                  product.brands &&
+                  product.brands.length > 0 &&
+                  product.brands[0].brand &&
+                  product.brands[0].brand.images &&
+                  product.brands[0].brand.images.length > 0
+                ) {
+
+                  <img
+                    [src]="product.brands[0].brand.images[0].url"
+                    [alt]="product.name"
+                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+
+                } @else {
+
+                  <div class="text-7xl">
+                    🛍️
+                  </div>
+
+                }
+
+              </div>
+
+
+              <!-- Product Information -->
+              <div class="p-5">
+
+                <!-- Category -->
+                @if (product.subCategory) {
+
+                  <p
+                    class="text-xs font-semibold uppercase tracking-wider text-blue-600"
+                  >
+                    {{ product.subCategory.category.name }}
+                  </p>
+
+                }
+
+
+                <!-- Product Name -->
+                <h2
+                  class="mt-2 text-xl font-bold text-slate-900"
+                >
+                  {{ product.name }}
+                </h2>
+
+
+                <!-- Brand -->
+                @if (product.brands && product.brands.length > 0) {
+
+                  <p class="mt-2 text-sm text-slate-500">
+
+                    Brand:
+
+                    <span class="font-medium text-slate-700">
+                      {{ product.brands[0].brand.name }}
+                    </span>
+
+                  </p>
+
+                }
+
+
+                <!-- Price + Cart -->
+                <div
+                  class="mt-5 flex items-center justify-between"
+                >
+
+                  @if (product.brands && product.brands.length > 0) {
+
+                    <span
+                      class="text-xl font-bold text-blue-600"
+                    >
+                      ₹{{ product.brands[0].brand.price }}
+                    </span>
+
+                  }
+
+
+                  <!-- Add To Cart -->
+                  <button
+                    (click)="$event.stopPropagation()"
+                    (click)="addToCart(product)"
+                    [disabled]="addingToCartId === product.id"
+                    class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+                  >
+                    {{ addingToCartId === product.id ? 'Adding...' : 'Add to Cart' }}
+                  </button>
+
+                </div>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+        @if (cartMessage) {
+          <p class="mt-4 text-center text-sm text-slate-600" role="status">
+            {{ cartMessage }}
+          </p>
+        }
+
+      } @else {
+
+        <!-- No Products -->
+        <div
+          class="rounded-2xl bg-white py-20 text-center shadow-sm"
+        >
+
+          <div class="text-6xl">
+            🔍
+          </div>
+
+          <h2
+            class="mt-5 text-xl font-bold text-slate-900"
+          >
+            No products found
+          </h2>
+
+          <p class="mt-2 text-slate-500">
+            Try another search.
+          </p>
+
+        </div>
+
+      }
+
+    }
+
+  </div>
+
+</section>

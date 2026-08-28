@@ -1,0 +1,502 @@
+<div class="min-h-[calc(100vh-80px)] bg-slate-50 px-5 py-10 sm:px-8 lg:px-[7%]">
+
+  <!-- ========================================== -->
+  <!-- PAGE HEADER -->
+  <!-- ========================================== -->
+
+  <div
+    class="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+
+    <div>
+
+      <h1
+        class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+
+        My Orders
+
+      </h1>
+
+      <p
+        class="mt-2 text-sm text-slate-500 sm:text-base">
+
+        Track and manage all your orders in one place.
+
+      </p>
+
+    </div>
+
+
+    <!-- REFRESH -->
+
+    <button
+      type="button"
+      (click)="refreshOrders()"
+      [disabled]="loading"
+      class="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-blue-600 shadow-sm transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50">
+
+      <span
+        class="text-lg"
+        [class.animate-spin]="loading">
+
+        ↻
+
+      </span>
+
+      Refresh
+
+    </button>
+
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- PAYMENT SUCCESS -->
+  <!-- ========================================== -->
+
+  <div
+    *ngIf="successMessage"
+    class="mb-6 rounded-2xl border border-green-200 bg-green-50 p-5 shadow-sm">
+
+    <div
+      class="flex items-start gap-4">
+
+      <!-- ICON -->
+
+      <div
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-500 text-xl font-bold text-white">
+
+        ✓
+
+      </div>
+
+
+      <!-- MESSAGE -->
+
+      <div>
+
+        <h3
+          class="text-lg font-bold text-green-800">
+
+          Payment Successful
+
+        </h3>
+
+        <p
+          class="mt-1 text-sm text-green-700">
+
+          {{ successMessage }}
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- ERROR / PAYMENT CANCELLED -->
+  <!-- ========================================== -->
+
+  <div
+    *ngIf="!loading && errorMessage"
+    class="mb-6 rounded-2xl border border-red-200 bg-red-50 p-5 shadow-sm">
+
+    <div
+      class="flex items-start gap-4">
+
+      <!-- ICON -->
+
+      <div
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-500 text-xl font-bold text-white">
+
+        !
+
+      </div>
+
+
+      <!-- MESSAGE -->
+
+      <div>
+
+        <h3
+          class="text-lg font-bold text-red-800">
+
+          Something went wrong
+
+        </h3>
+
+        <p
+          class="mt-1 text-sm text-red-700">
+
+          {{ errorMessage }}
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- LOADING -->
+  <!-- ========================================== -->
+
+  <div
+    *ngIf="loading"
+    class="flex min-h-[350px] flex-col items-center justify-center">
+
+    <!-- SPINNER -->
+
+    <div
+      class="h-11 w-11 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600">
+    </div>
+
+
+    <p
+      class="mt-5 text-sm text-slate-500">
+
+      Loading your orders...
+
+    </p>
+
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- NO ORDERS -->
+  <!-- ========================================== -->
+
+  <div
+    *ngIf="!loading && !errorMessage && orders.length === 0"
+    class="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+
+    <!-- ICON -->
+
+    <div
+      class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-blue-50 text-4xl">
+
+      🛍️
+
+    </div>
+
+
+    <h2
+      class="text-2xl font-bold text-slate-900">
+
+      No orders yet
+
+    </h2>
+
+
+    <p
+      class="mx-auto mt-2 max-w-md text-sm text-slate-500">
+
+      You haven't placed any orders yet.
+      Start shopping and your orders will appear here.
+
+    </p>
+
+
+    <!-- SHOP BUTTON -->
+
+    <a
+      routerLink="/products"
+      class="mt-7 inline-flex items-center rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
+
+      Start Shopping
+
+    </a>
+
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- ORDERS LIST -->
+  <!-- ========================================== -->
+
+  <div
+    *ngIf="!loading && orders.length > 0"
+    class="flex flex-col gap-6">
+
+
+    <!-- ======================================== -->
+    <!-- ORDER CARD -->
+    <!-- ======================================== -->
+
+    <div
+      *ngFor="let order of orders"
+      class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
+
+
+      <!-- ====================================== -->
+      <!-- ORDER HEADER -->
+      <!-- ====================================== -->
+
+      <div
+        class="flex flex-col gap-4 border-b border-slate-100 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+
+        <!-- ORDER NUMBER -->
+
+        <div>
+
+          <span
+            class="text-xs font-semibold tracking-[0.18em] text-slate-400">
+
+            ORDER
+
+          </span>
+
+
+          <h2
+            class="mt-1 text-2xl font-bold text-slate-900">
+
+            #{{ order.id }}
+
+          </h2>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <span
+          class="w-fit rounded-full px-4 py-2 text-sm font-semibold"
+          [ngClass]="getStatusClass(order.status)">
+
+          {{ formatStatus(order.status) }}
+
+        </span>
+
+      </div>
+
+
+      <!-- ====================================== -->
+      <!-- ORDER INFORMATION -->
+      <!-- ====================================== -->
+
+      <div
+        class="grid grid-cols-1 gap-5 border-b border-slate-100 bg-slate-50 px-6 py-6 sm:grid-cols-3 sm:px-8">
+
+
+        <!-- ORDER DATE -->
+
+        <div>
+
+          <p
+            class="text-xs font-medium text-slate-400">
+
+            Order Date
+
+          </p>
+
+
+          <p
+            class="mt-2 text-sm font-semibold text-slate-800">
+
+            {{ order.createdAt | date:'dd MMM yyyy, hh:mm a' }}
+
+          </p>
+
+        </div>
+
+
+        <!-- ITEMS -->
+
+        <div>
+
+          <p
+            class="text-xs font-medium text-slate-400">
+
+            Items
+
+          </p>
+
+
+          <p
+            class="mt-2 text-sm font-semibold text-slate-800">
+
+            {{ order.items?.length || 0 }}
+
+            {{ (order.items?.length || 0) === 1 ? 'Item' : 'Items' }}
+
+          </p>
+
+        </div>
+
+
+        <!-- TOTAL -->
+
+        <div>
+
+          <p
+            class="text-xs font-medium text-slate-400">
+
+            Total Amount
+
+          </p>
+
+
+          <p
+            class="mt-1 text-xl font-bold text-blue-600">
+
+            ₹{{ order.totalAmount | number:'1.2-2' }}
+
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- ====================================== -->
+      <!-- ORDER ITEMS -->
+      <!-- ====================================== -->
+
+      <div
+        class="px-6 py-6 sm:px-8">
+
+
+        <h3
+          class="mb-5 text-lg font-bold text-slate-900">
+
+          Order Items
+
+        </h3>
+
+
+        <!-- ITEMS -->
+
+        <div
+          class="divide-y divide-slate-100">
+
+
+          <div
+            *ngFor="let item of order.items"
+            class="flex flex-col gap-4 py-5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:gap-5">
+
+
+            <!-- PRODUCT ICON -->
+
+            <div
+              class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-blue-50 text-xl">
+
+              <img
+                *ngIf="getProductImage(item); else orderItemIcon"
+                [src]="getProductImage(item)"
+                [alt]="getProduct(item)?.name || 'Ordered product'"
+                class="h-full w-full object-cover"
+              />
+
+              <ng-template #orderItemIcon>📦</ng-template>
+
+            </div>
+
+
+            <!-- PRODUCT DETAILS -->
+
+            <div
+              class="min-w-0 flex-1">
+
+              <p
+                class="text-base font-semibold text-slate-900">
+
+                {{ getProduct(item)?.name || 'Product #' + item.productId }}
+
+              </p>
+
+
+              <p
+                class="mt-1 text-sm text-slate-500">
+
+                {{ getProductBrand(item) }}
+
+              </p>
+
+            </div>
+
+
+            <!-- QUANTITY -->
+
+            <div
+              class="text-sm text-slate-500 sm:text-center">
+
+              <span
+                class="text-xs text-slate-400">
+
+                Quantity
+
+              </span>
+
+
+              <p
+                class="mt-1 font-semibold text-slate-700">
+
+                × {{ item.quantity }}
+
+              </p>
+
+            </div>
+
+
+            <!-- ITEM PRICE -->
+
+            <div
+              class="text-left sm:min-w-[150px] sm:text-right">
+
+              <p
+                class="font-bold text-slate-900">
+
+                ₹{{ item.price | number:'1.2-2' }}
+
+              </p>
+
+
+              <p
+                class="mt-1 text-xs text-slate-400">
+
+                per item
+
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ====================================== -->
+      <!-- ORDER FOOTER -->
+      <!-- ====================================== -->
+
+      <div
+        class="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-6 py-5 sm:px-8">
+
+        <span
+          class="text-sm text-slate-500">
+
+          Order #{{ order.id }}
+
+        </span>
+
+
+        <strong
+          class="text-xl font-bold text-blue-600">
+
+          ₹{{ order.totalAmount | number:'1.2-2' }}
+
+        </strong>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,337 @@
+<section class="min-h-screen bg-slate-50">
+
+  <div class="mx-auto max-w-7xl px-6 py-10">
+
+    <!-- Back Button -->
+    <button type="button" (click)="goBack()"
+      class="mb-8 rounded-lg border border-slate-300 bg-white px-5 py-2 font-medium text-slate-700 transition hover:bg-slate-100">
+      ← Back to Products
+    </button>
+
+
+    <!-- ================= LOADING ================= -->
+
+    @if (loading) {
+
+    <div class="flex justify-center py-32">
+
+      <div class="h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600"></div>
+
+    </div>
+
+    }
+
+
+    <!-- ================= ERROR ================= -->
+
+    @if (!loading && errorMessage) {
+
+    <div class="rounded-2xl border border-red-200 bg-red-50 p-8 text-center text-red-700">
+
+      <h2 class="text-xl font-bold">
+        Something went wrong
+      </h2>
+
+      <p class="mt-2">
+        {{ errorMessage }}
+      </p>
+
+    </div>
+
+    }
+
+
+    <!-- ================= PRODUCT ================= -->
+
+    @if (!loading && !errorMessage && product) {
+
+    <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg">
+
+      <div class="grid grid-cols-1 lg:grid-cols-2">
+
+
+        <!-- ========================================= -->
+        <!-- IMAGE -->
+        <!-- ========================================= -->
+
+        <div class="flex min-h-[500px] items-center justify-center bg-slate-100 p-8">
+
+          @if (
+          product.brands &&
+          product.brands.length > 0 &&
+          product.brands[0].brand &&
+          product.brands[0].brand.images &&
+          product.brands[0].brand.images.length > 0
+          ) {
+
+          <img [src]="product.brands[0].brand.images[0].url" [alt]="product.name"
+            class="max-h-[450px] w-full object-contain transition duration-500 hover:scale-105" />
+
+          } @else {
+
+          <div class="text-8xl">
+            🛍️
+          </div>
+
+          }
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- INFORMATION -->
+        <!-- ========================================= -->
+
+        <div class="flex flex-col justify-center p-8 lg:p-12">
+
+
+          <!-- CATEGORY -->
+
+          @if (product.subCategory) {
+
+          <p class="text-sm font-semibold uppercase tracking-widest text-blue-600">
+            {{ product.subCategory.category.name }}
+          </p>
+
+          }
+
+
+          <!-- PRODUCT NAME -->
+
+          <h1 class="mt-3 text-4xl font-bold text-slate-900">
+            {{ product.name }}
+          </h1>
+
+
+          <!-- BRAND -->
+
+          @if (product.brands && product.brands.length > 0) {
+
+          <p class="mt-4 text-lg text-slate-500">
+
+            Brand:
+
+            <span class="font-semibold text-slate-800">
+              {{ product.brands[0].brand.name }}
+            </span>
+
+          </p>
+
+          }
+
+
+          <!-- PRICE -->
+
+          @if (product.brands && product.brands.length > 0) {
+
+          <div class="mt-6">
+
+            <span class="text-4xl font-bold text-blue-600">
+              ₹{{ product.brands[0].brand.price }}
+            </span>
+
+          </div>
+
+          }
+
+
+          <!-- DIVIDER -->
+
+          <div class="my-8 border-t border-slate-200"></div>
+
+
+          <!-- ========================================= -->
+          <!-- SIZE SELECTION -->
+          <!-- ========================================= -->
+
+          @if (
+          product.brands &&
+          product.brands.length > 0 &&
+          product.brands[0].sizes &&
+          product.brands[0].sizes.length > 0
+          ) {
+
+          <div>
+
+            <div class="mb-4 flex items-center justify-between">
+
+              <h3 class="text-lg font-semibold text-slate-900">
+                Available Options
+              </h3>
+
+              @if (selectedSize) {
+
+              <span class="text-sm font-medium text-blue-600">
+                Selected: {{ selectedSize.size }}
+              </span>
+
+              }
+
+            </div>
+
+
+            <div class="flex flex-wrap gap-3">
+
+              @for (
+              size of product.brands[0].sizes;
+              track size.id
+              ) {
+
+              <button type="button" (click)="selectSize(size)" [disabled]="size.quantity <= 0"
+                class="min-w-[120px] rounded-xl border-2 px-5 py-4 text-left transition-all duration-200" [ngClass]="{
+                        'border-blue-600 bg-blue-50 shadow-md':
+                          selectedSize?.id === size.id,
+
+                        'border-slate-300 bg-white hover:border-blue-400 hover:bg-blue-50':
+                          selectedSize?.id !== size.id && size.quantity > 0,
+
+                        'cursor-not-allowed border-slate-200 bg-slate-100 opacity-50':
+                          size.quantity <= 0
+                      }">
+
+                <!-- Size -->
+                <p class="font-semibold" [ngClass]="{
+                          'text-blue-700':
+                            selectedSize?.id === size.id,
+
+                          'text-slate-800':
+                            selectedSize?.id !== size.id
+                        }">
+                  {{ size.size }}
+                </p>
+
+
+                <!-- Quantity -->
+                <p class="mt-1 text-sm" [ngClass]="{
+                          'text-blue-600':
+                            selectedSize?.id === size.id,
+
+                          'text-slate-500':
+                            selectedSize?.id !== size.id
+                        }">
+
+                  @if (size.quantity > 0) {
+
+                  {{ size.quantity }} available
+
+                  } @else {
+
+                  Out of stock
+
+                  }
+
+                </p>
+
+              </button>
+
+              }
+
+            </div>
+
+
+            <!-- Selection message -->
+
+            @if (!selectedSize) {
+
+            <p class="mt-3 text-sm text-slate-500">
+              Please select an option before adding the product to your cart.
+            </p>
+
+            }
+
+          </div>
+
+          }
+
+
+          <!-- ========================================= -->
+          <!-- BUTTONS -->
+          <!-- ========================================= -->
+
+          <div class="mt-10 flex gap-4">
+
+            <!-- ADD TO CART -->
+
+            <button type="button" (click)="addToCart()" [disabled]="
+                  addingToCart ||
+                  (
+                    product.brands &&
+                    product.brands.length > 0 &&
+                    product.brands[0].sizes &&
+                    product.brands[0].sizes.length > 0 &&
+                    !selectedSize
+                  )
+                " class="flex-1 rounded-xl px-6 py-4 font-semibold text-white transition" [ngClass]="{
+                  'bg-blue-600 hover:bg-blue-700':
+                    !addingToCart && selectedSize,
+
+                  'cursor-not-allowed bg-slate-400':
+                    addingToCart || !selectedSize
+                }">
+
+              @if (addingToCart) {
+
+              Adding...
+
+              } @else {
+
+              🛒 Add to Cart
+
+              }
+
+            </button>
+
+
+            <!-- BUY NOW -->
+
+            <button type="button" (click)="buyNow()" [disabled]="
+                  product.brands &&
+                  product.brands.length > 0 &&
+                  product.brands[0].sizes &&
+                  product.brands[0].sizes.length > 0 &&
+                  !selectedSize
+                "
+              class="rounded-xl border border-blue-600 px-6 py-4 font-semibold text-blue-600 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-slate-400">
+              Buy Now
+            </button>
+
+          </div>
+
+
+          <!-- CART SUCCESS -->
+          @if (successMessage) {
+
+          <div class="mt-5 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
+            ✓ {{ successMessage }}
+          </div>
+
+          }
+
+
+          <!-- CART ERROR -->
+          @if (errorMessage) {
+
+          <div class="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+            {{ errorMessage }}
+          </div>
+
+          }
+
+
+          <!-- PRODUCT ID -->
+
+          <p class="mt-6 text-sm text-slate-400">
+            Product ID: {{ product.id }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    }
+
+  </div>
+
+</section>
